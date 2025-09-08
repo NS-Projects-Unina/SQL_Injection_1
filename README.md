@@ -5,13 +5,8 @@ La parte relativa al backend è stata sviluppata mediante il framework **Flask**
 
 Il webserver si presenta in 2 versioni:  
 
-- **Versione vulnerabile** (porta `5174`):  
-  - Affetta da vulnerabilità di **SQL Injection**  
-  - Dati sensibili in chiaro  
-  - Nessun approccio di network security  
+- La **Versione vulnerabile** è in ascolto sulla porta 5174 ed è affetta da vulnerabilità di SQL INJECTION. Presenta inoltre dei dati sensibili in chiaro e non applica nessun approccio alla network security.  
 
-- **Versione non vulnerabile** (porta `5173`):  
-  - Utilizza **prepared statement** per contrastare SQL Injection  
-  - Dati sensibili **crittati**  
-  - Meccanismo di **IP logging e filtering** mediante **Nginx**  
-  - Comunicazioni sicure via **HTTPS**, con certificato e chiave del server generati ad hoc  
+- La **Versione non vulnerabile** è invece in ascolto sulla porta 5173 ed utilizza i **prepared statement** per contrastare SQL INJECTION.
+  Inoltre i dati sensibili sono crittati e presenta un meccanisco di IP Logging e Filtering. Vengono generati inoltre, mediante openSSL, certificato e chiave utilizzati per applicare TLS alla comunicazione con        nginx, mediante HTTPS.
+
