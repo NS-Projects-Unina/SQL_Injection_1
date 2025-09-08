@@ -113,7 +113,7 @@ def infos(id):
                 db.session.commit() 
             return redirect("/lista-impiegati")
         
-    return render_template("reserved.html", matches=impiegato)
+    return render_template("reserved.html", matches=impiegato, isDirettore=(session["Ruolo"] == "Direttore"))
 
 @app.route("/modifica-impiegato/<int:id>", methods=["GET", "POST"])
 def edit(id):
