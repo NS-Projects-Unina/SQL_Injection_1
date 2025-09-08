@@ -84,7 +84,7 @@ def login():
                 if session["Ruolo"] == "RGlyZXR0b3Jl":
                     return redirect("/lista-impiegati") 
                 else:
-                    return redirect(f"/info-impiegato/{match.id}", isDirettore=(session["Ruolo"] == "RGlyZXR0b3Jl"))
+                    return redirect(f"/info-impiegato/{match.id}")
             else:
                 flash("Credenziali errate", "error")
                 return redirect("/")
@@ -137,7 +137,7 @@ def infos(id):
                 db.session.commit() 
             return redirect("/lista-impiegati")
         
-    return render_template("reserved.html", matches=impiegato)
+    return render_template("reserved.html", matches=impiegato, isDirettore=(session["Ruolo"] == "RGlyZXR0b3Jl"))
 
 @app.route("/modifica-impiegato/<int:id>", methods=["GET", "POST"])
 def edit(id):
@@ -193,7 +193,7 @@ def edit(id):
 
 @app.route("/logout")
 def logout():
-    session["ruolo"] = None
+    session["Ruolo"] = None
     return redirect("/login")
         
 if __name__ == "__main__":
