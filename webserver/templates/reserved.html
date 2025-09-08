@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+        .reserved-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .reserved-container h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff4b5c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .logout-button:hover {
+            background-color: #e04352;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        .form-group p {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #fff;
+            margin: 0;
+        }
+        .form-group input {
+            background: rgba(255, 255, 255, 0.2);
+            width: 93.5%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #fff;
+            margin: 0;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .footer a:hover {
+            text-decoration: none;
+        }
+        .reserved-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4e54c8;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 10px;
+        }
+        .reserved-button:hover {
+            background-color: #3b3fc4;
+        }
+    </style>
+</head>
+<body>
+    <button class="logout-button" onclick="window.location.href='/logout'">Logout</button>
+    {% for match in matches %}
+    <div class="reserved-container" method="GET">
+        <h1>Dettagli Utente</h1>
+        <div class="form-group">
+            <label for="id">ID</label>
+            <p id="Identificativo">{{match.id}}</p> 
+        </div>
+        <div class="form-group">
+            <label for="username">Nome</label>
+            <p id="Username">{{match.nome}}</p>
+        </div>
+        <div class="form-group">
+            <label for="username">Cognome</label>
+            <p id="Username">{{match.cognome}}</p>
+        </div>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <p id="Username">{{match.username}}</p>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" value="{{match.password}}" readonly >
+            <input type="checkbox" id="show-password" onclick="togglePasswordVisibility()" style="display: inline-block; width: auto; margin-right: 5px;vertical-align: middle;">
+                <label for="show-password" style="display: inline-block;vertical-align:baseline;">Mostra password</label>
+                <script>
+                    function togglePasswordVisibility() {
+                        const passwordInput = document.getElementById('password');
+                        if (passwordInput.type === 'password') {
+                            passwordInput.type = 'text';
+                        } else {
+                            passwordInput.type = 'password';
+                        }
+                    }
+                </script>
+        </div>
+        <div class="form-group">
+            <label for="role">Ruolo</label>
+            <p id="Ruolo">{{match.ruolo}}</p>
+        </div>
+        <div class="form-group">
+            <label for="salary">Stipendio</label>
+            <p id="Stipendio">€{{match.stipendio}}</p>
+        </div>
+        <form method="POST" action="/info-impiegato/{{ match.id }}">
+            <button type="submit" name="action" value="Modifica" class="reserved-button">Modifica informazioni</button>
+            {% if isDirettore %}                          
+            <button type="submit" name="action" value="Elimina" class="reserved-button">Elimina Impiegato</button>
+            {% endif %}
+        </form>  
+    </div>
+    {% endfor %}
+</body>
+</html>

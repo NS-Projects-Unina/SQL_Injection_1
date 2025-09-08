@@ -1,0 +1,5 @@
+flask
+flask_SQLAlchemy
+authlib
+urllib3
+pyOpenSSL

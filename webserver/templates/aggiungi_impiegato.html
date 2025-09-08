@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Impiegati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff4b5c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .logout-button:hover {
+            background-color: #e04352;
+        }
+        .employee-list-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+        }
+        .employee-list-container h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .employee-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .employee-form input {
+            width: 93.5%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            outline: none;
+        }
+        .employee-form select,
+        .form-control select {
+            appearance: none;          /* standard */
+            -webkit-appearance: none;  /* Safari e Chrome */
+            -moz-appearance: none;     /* Firefox */
+            
+            width: 94%;
+            padding: 12px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 6px; /* stesso raggio degli input */
+            box-sizing: content-box;
+            font-size: 16px;
+            color: #fff;
+            outline: none;
+        }
+        .employee-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4e54c8;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .employee-form button:hover {
+            background-color: #3b3fc4;
+        }
+    </style>
+</head>
+<body>
+    <button class="logout-button" onclick="window.location.href='/logout'">Logout</button>
+    <div class="employee-list-container">
+        <h1>Aggiungi Impiegato</h1>
+        <form class="employee-form" method="POST">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" value="{{ dati.nome or '' }}" required>
+
+            <label for="cognome">Cognome:</label>
+            <input type="text" id="cognome" name="cognome" value="{{ dati.cognome or '' }}" required>
+
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" value="{{ dati.username or '' }}" required>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}" style="padding: 20px; text-align: center;">
+                                {{ message }} 
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" value="{{ dati.password or '' }}" required>
+            <div>
+            <input type="checkbox" id="show-password" onclick="togglePasswordVisibility()" style="display: inline-block; width: auto; margin-right: 5px;vertical-align: middle;">
+            <label for="show-password" style="display: inline-block;vertical-align: baseline;">Mostra password</label>
+            </div>
+            <script>
+                function togglePasswordVisibility() {
+                    const passwordInput = document.getElementById('password');
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                    } else {
+                        passwordInput.type = 'password';
+                    }
+                }
+            </script>
+
+            <label for="stipendio">Stipendio:</label>
+            <input type="number" id="stipendio" name="stipendio" value="{{ dati.stipendio or '' }}" required>
+
+            <label for="ruolo">Ruolo:</label>
+            <select id="ruolo" name="ruolo" class="form-control" value="{{ dati.ruolo or '' }}" required>
+                <option value="Direttore">Amministratore</option>
+                <option value="Dipendente">Dipendente</option>
+            </select>
+
+            <button type="submit">Salva Impiegato</button>
+
+        </form>
+    </div>
+</body>
+</html>
